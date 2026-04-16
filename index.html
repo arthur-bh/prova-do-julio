@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Buscar Dados</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    text-align: center;
+  }
+
+  h1 {
+    color: #333;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  button:hover {
+    background: #0056b3;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  li {
+    background: white;
+    margin: 10px auto;
+    padding: 10px;
+    width: 60%;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Buscar Dados da API</h1>
+<button onclick="buscarDados()">Buscar</button>
+
+<ul id="lista"></ul>
+
+<script>
+function buscarDados(){
+  fetch("https://jsonplaceholder.typicode.com/posts")
+    .then(res => {
+      if (!res.ok) {
+        throw new Error("Erro na API");
+      }
+      return res.json();
+    })
+    .then(dados => {
+      let lista = document.getElementById("lista");
+
+      lista.innerHTML = dados
+        .map(item => `<li>${item.title}</li>`)
+        .join("");
+    })
+    .catch(erro => {
+      document.getElementById("lista").innerHTML =
+        `<li style="color:red;">Erro ao carregar dados</li>`;
+      console.error(erro);
+    });
+}
+</script>
+
+</body>
+</html>
